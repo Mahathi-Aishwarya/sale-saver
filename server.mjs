@@ -6,7 +6,7 @@ import { DEFAULTS, KNOWN, STEPS } from "./src/services.mjs";
 
 const PORT = Number(process.env.PORT) || 4173;
 const at = (path) => new URL(path, import.meta.url);
-const FILES = { "/": ["index.html", "text/html"], "/app.js": ["app.js", "text/javascript"], "/style.css": ["style.css", "text/css"] };
+const FILES = { "/": ["index.html", "text/html"], "/app.js": ["app.js", "text/javascript"], "/scene.js": ["scene.js", "text/javascript"], "/style.css": ["style.css", "text/css"] };
 const REPLAY = JSON.parse(await readFile(at("replay/shopify-2023-03-13.json"), "utf8"));
 
 async function readKey() {
