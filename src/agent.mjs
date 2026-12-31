@@ -229,12 +229,13 @@ export function createAgent({ key, emit = () => {}, recipes = {}, now = Date.now
     const plan = makePlan(culprit, results.filter((r) => r.verdict === "unchecked").map((r) => r.name));
     const replacement = culprit ? await findReplacement(culprit, results.map((r) => r.name)) : null;
     const pages = Object.fromEntries(results.filter((r) => r.page).map((r) => [r.name.toLowerCase(), r.page]));
-    const totals = { ms: now() - started, ...produck.stats, checked: results.filter((r) => r.verdict !== "unchecked").length, total: results.length };
+    const totals = { ms: now() - started, ...produck.stats, checked: results.filter((r) => r.verdict !== "unchecked").length, searched: results.filter((r) => r.searched).length, total: results.length };
     emit({ type: "done", steps, culprit: culprit?.name ?? null, plan, replacement, totals, reused: Boolean(recipes.routes) });
     // Forget what stopped working, so the next check looks again.
     const kept = { ...recipes.pages };
     for (const r of results) if (!r.page) delete kept[r.name.toLowerCase()];
-    return { recipes: totals.checked ? { routes, pages: { ...kept, ...pages } } : {}, totals };
+    // Services that could not read any news are not saved, or every later check would skip the news too.
+    return { recipes: totals.checked ? { routes: totals.searched ? routes : undefined, pages: { ...kept, ...pages } } : {}, totals };
   }
 
   // Shows a real past outage from the provider's own record. Only the replacement is checked live.

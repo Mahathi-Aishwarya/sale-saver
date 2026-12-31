@@ -78,6 +78,13 @@ test("a provider that fails once during discovery is asked again", async () => {
   const { services } = await run(fakeProduck({ slowFinder: 1 }), ["Shopify"]);
   assert.equal(services.Shopify.searched, true);
 });
+test("a check that could not read the news is not saved for reuse", async () => {
+  const undated = [{ url: "https://a.in", title: "Shopify down" }];
+  const { out, services } = await run(fakeProduck({ news: undated }), ["Shopify"]);
+  assert.equal(services.Shopify.searched, false);
+  assert.equal(out.recipes.routes, undefined);
+  assert.ok(out.recipes.pages.shopify, "the page that worked is still remembered");
+});
 test("two fresh, separate reports make a problem possible, not confirmed", () => {
   const story = (host, title, hoursAgo) => ({ url: `https://${host}/a`, title, date: NOW - hoursAgo * 3600_000 });
   const service = describeService("WhatsApp Business");
