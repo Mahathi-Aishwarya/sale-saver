@@ -20,3 +20,11 @@ The owner lists the services the shop uses. An agent checks each one live, shows
 4. **Replace:** it suggests another service only after checking that one live too.
 
 If it cannot check something, it says so. It never guesses, and it never changes anything in the owner's accounts.
+
+## What makes it different
+
+- Made for shop owners, not programmers. It says what to do, not just what is down.
+- Type any service name, and the agent looks for its status page by itself.
+- Old copies of a page are refused, because they could hide a problem.
+- A money meter estimates the loss from the owner's own numbers.
+- A real past Shopify outage can be replayed, always marked as a replay.
