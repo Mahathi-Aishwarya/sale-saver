@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sale Saver</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700&family=Anek+Devanagari:wght@400;500&family=Anek+Telugu:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Sale Saver</h1>
+    <p>Sales dropped? Find the broken step and what to do now.</p>
+  </header>
+
+  <main>
+    <form class="book" id="setup">
+      <h2>Your shop</h2>
+      <fieldset>
+        <legend>Services you use</legend>
+        <ul class="chips" id="chips"></ul>
+        <div class="add">
+          <label class="sr" for="new-name">Service name</label>
+          <input id="new-name" maxlength="40" placeholder="Add any service" autocomplete="off">
+          <label class="sr" for="new-step">Step it belongs to</label>
+          <select id="new-step"></select>
+          <button type="button" class="plain" id="add">Add</button>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Sales per hour</legend>
+        <div class="row">
+          <label>Normally <span class="money"><i>₹</i><input id="normal" type="number" min="0" inputmode="numeric" placeholder="12000"></span></label>
+          <label>Right now <span class="money"><i>₹</i><input id="current" type="number" min="0" inputmode="numeric" placeholder="1500"></span></label>
+        </div>
+        <label>Dropped how many minutes ago? <input id="since" type="number" min="0" max="1440" inputmode="numeric" placeholder="20"></label>
+      </fieldset>
+      <button type="submit" class="go" id="go">Check my sale</button>
+      <button type="button" class="plain wide" id="replay">Replay a real outage</button>
+    </form>
+
+    <div class="board">
+      <p class="ribbon" id="ribbon" hidden></p>
+      <section class="journey" aria-label="Steps of a sale"><ol id="steps"></ol></section>
+      <p class="say" id="say" role="status">Add the services your shop uses, then check your sale.</p>
+
+      <section class="loss" id="loss" hidden>
+        <span id="loss-label">Estimated loss so far</span><strong id="loss-total"></strong><span id="loss-rate"></span>
+      </section>
+
+      <div class="slips" id="slips" hidden>
+        <section class="slip plan"><h2 id="plan-title"></h2><ol id="plan"></ol><p id="replacement"></p></section>
+        <section class="slip note" id="note" hidden>
+          <h2>Tell your customers</h2>
+          <div class="tabs" id="tabs" role="group" aria-label="Language"></div>
+          <p id="message"></p>
+          <button type="button" class="plain" id="copy">Copy message</button>
+        </section>
+      </div>
+
+      <section class="proof" id="proof" hidden><h2>Proof</h2><ul id="results"></ul></section>
+
+      <section class="trace" id="trace-box" hidden>
+        <h2>How the agent checked</h2>
+        <p id="totals"></p>
+        <p id="compare" hidden></p>
+        <details><summary>See every choice it made</summary><ol id="trace"></ol></details>
+        <button type="button" class="plain" id="forget">Forget the saved check</button>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
