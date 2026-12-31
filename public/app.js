@@ -1,3 +1,5 @@
+import { createScene } from "./scene.js";
+
 const $ = (id) => document.getElementById(id);
 const LABEL = { ok: "No problem found", possible: "Possible problem", confirmed: "Problem confirmed", unchecked: "Could not check", none: "No service added", checking: "Checking", idle: "Not checked yet" };
 const MARK = { ok: "✓", possible: "?", confirmed: "✕", unchecked: "–" };
@@ -32,37 +34,21 @@ const labelOf = (state) => (replaying && state === "unchecked" ? "Not in this re
 
 /* The four steps, in the drawing and in the list below it */
 
-const BARS = [100, 150, 200, 250]; // bar heights
-function bar(index, label) {
-  const x = 222 + index * 94;
-  const top = 410 - BARS[index];
-  const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
-  group.style.setProperty("--h", BARS[index]);
-  group.innerHTML = `<rect x="${x}" y="${top}" width="74" height="${BARS[index]}"/><text class="name" x="${x + 37}" y="436"></text>`;
-  // Badges sit above the arrow, so a result is never covered.
-  const badge = document.createElementNS("http://www.w3.org/2000/svg", "g");
-  badge.style.setProperty("--h", BARS[index]);
-  badge.innerHTML = `<g class="badge"><circle cx="${x + 37}" cy="${top - 4}" r="18"/><text x="${x + 37}" y="${top + 3}"></text></g>`;
-  group.querySelector(".name").textContent = label;
-  $("bars").append(group);
-  $("badges").append(badge);
-  return [group, badge];
-}
+const scene = createScene($("art"), config.steps);
 const stepViews = Object.fromEntries(
-  config.steps.map(({ id, label, hint }, index) => {
+  config.steps.map(({ id, label, hint }) => {
     const verdict = el("span", { className: "verdict" });
     const tags = el("ul", { className: "tags", ariaLabel: `${label} services` });
     const item = el("li", {}, el("b", { textContent: label }), verdict, el("small", { textContent: hint }), tags);
     $("steps").append(item);
-    return [id, { item, verdict, tags, bar: bar(index, label) }];
+    return [id, { item, verdict, tags }];
   }),
 );
 function setStep(id, state) {
-  const view = stepViews[id];
-  view.item.className = state;
-  view.verdict.textContent = labelOf(state);
-  for (const part of view.bar) part.setAttribute("class", state);
-  view.bar[1].querySelector("text").textContent = MARK[state] ?? "";
+  const { item, verdict } = stepViews[id];
+  item.className = state;
+  verdict.textContent = labelOf(state);
+  scene.set(id, state, MARK[state] ?? "");
 }
 function stepsSoFar() {
   const states = {};
@@ -78,7 +64,7 @@ function stepsSoFar() {
 }
 function drawSteps(states = {}) {
   for (const { id } of config.steps) setStep(id, states[id] ?? (busy ? "none" : "idle"));
-  $("art").classList.toggle("broken", Object.values(states).includes("confirmed"));
+  scene.break(Object.values(states).includes("confirmed"));
 }
 // The menu only lists parts of the page that are showing.
 function drawMenu() {
