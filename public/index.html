@@ -3,74 +3,131 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#bfd0fa">
   <title>Sale Saver</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23bfd0fa'/%3E%3Cpath d='M12 46 L28 34 L36 40 L50 20' fill='none' stroke='%23f47b45' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700&family=Anek+Devanagari:wght@400;500&family=Anek+Telugu:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Anek+Telugu:wght@400;600&display=swap">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <header class="top">
-    <h1>Sale Saver</h1>
-    <p>Sales dropped? Find the broken step and what to do now.</p>
-  </header>
+  <div class="sheet">
+    <p class="ribbon" id="ribbon" hidden></p>
 
-  <main>
-    <form class="book" id="setup">
-      <h2>Your shop</h2>
-      <fieldset>
-        <legend>Services you use</legend>
-        <ul class="chips" id="chips"></ul>
-        <div class="add">
-          <label class="sr" for="new-name">Service name</label>
-          <input id="new-name" maxlength="40" placeholder="Add any service" autocomplete="off">
-          <label class="sr" for="new-step">Step it belongs to</label>
-          <select id="new-step"></select>
-          <button type="button" class="plain" id="add">Add</button>
+    <header class="bar">
+      <h1><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M3 26 L14 17 L21 22 L33 7" /><path d="M23 6 L34 5 L35 16" /></svg>Sale <span>Saver</span></h1>
+      <nav id="nav" aria-label="Page">
+        <a href="#services">Services</a>
+        <a href="#answer">Plan</a>
+        <a href="#money">Money lost</a>
+        <a href="#proof">Proof</a>
+        <a href="#trace-box">How it checked</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="pitch">
+        <div role="status">
+          <p class="say" id="say">Sales dropped? Find the broken step.</p>
+          <p class="sub" id="sub">Add the services your shop uses, then check them all live. You get the proof and a short plan to keep selling.</p>
         </div>
-      </fieldset>
-      <fieldset>
-        <legend>Sales per hour</legend>
-        <div class="row">
-          <label>Normally <span class="money"><i>₹</i><input id="normal" type="number" min="0" inputmode="numeric" placeholder="12000"></span></label>
-          <label>Right now <span class="money"><i>₹</i><input id="current" type="number" min="0" inputmode="numeric" placeholder="1500"></span></label>
+        <div class="actions">
+          <button type="button" class="pill dark" id="go">Check my sale</button>
+          <button type="button" class="pill" id="replay">Replay a real outage</button>
         </div>
-        <label>Dropped how many minutes ago? <input id="since" type="number" min="0" max="1440" inputmode="numeric" placeholder="20"></label>
-      </fieldset>
-      <button type="submit" class="go" id="go">Check my sale</button>
-      <button type="button" class="plain wide" id="replay">Replay a real outage</button>
-    </form>
+      </div>
 
-    <div class="board">
-      <p class="ribbon" id="ribbon" hidden></p>
-      <section class="journey" aria-label="Steps of a sale"><ol id="steps"></ol></section>
-      <p class="say" id="say" role="status">Add the services your shop uses, then check your sale.</p>
+      <svg class="art" id="art" viewBox="0 0 740 450" aria-hidden="true">
+        <path class="blob" d="M20 410 C-14 330 24 262 88 226 C120 206 116 150 140 96 C178 14 300 -6 384 34 C446 64 500 26 574 40 C660 56 690 128 682 196 C676 246 742 262 736 336 C734 370 726 394 716 410Z"/>
+        <g class="coins">
+          <g transform="translate(330 78)"><circle r="30"/><circle class="in" r="23"/><text y="11" font-size="30">₹</text></g>
+          <g transform="translate(424 60)"><circle r="19"/><circle class="in" r="14"/><text y="7" font-size="19">₹</text></g>
+          <g transform="translate(262 128)"><circle r="16"/><circle class="in" r="11.5"/><text y="6" font-size="16">₹</text></g>
+        </g>
+        <g class="bars" id="bars"></g>
+        <path class="arrow up" d="M206 352 C340 356 452 324 556 232 L536 212 L618 176 L600 264 L580 250 C470 354 344 392 206 384Z"/>
+        <path class="arrow down" d="M206 172 C340 168 452 204 556 304 L536 324 L620 366 L600 272 L580 288 C470 178 344 138 206 140Z"/>
+        <g class="stall">
+          <path fill="#1f3b73" d="M36 150h8v172h-8zM188 150h8v172h-8z"/>
+          <path fill="#1f3b73" d="M92 250 C84 196 98 178 116 178 C136 178 148 198 142 250Z"/>
+          <path fill="#7f97f0" d="M78 326 C78 270 88 250 116 250 C144 250 154 270 154 326Z"/>
+          <path fill="#eeb08f" d="M109 228h14v20c0 9-14 9-14 0z"/>
+          <ellipse fill="#f6c0a0" cx="116" cy="214" rx="15" ry="18"/>
+          <path fill="#1f3b73" d="M100 212 C98 190 112 186 120 188 C132 190 134 202 132 212 C126 208 122 202 119 198 C114 206 108 210 100 212Z"/>
+          <path fill="none" stroke="#6a83e2" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" d="M88 274 L82 304 L112 312"/>
+          <circle fill="#f6c0a0" cx="117" cy="312" r="7"/>
+          <path fill="#f47b45" d="M116 320 L128 282 H176 L166 320Z"/><circle fill="#fff" cx="147" cy="301" r="4"/>
+          <path fill="#fff" d="M30 320h172v90H30z"/><path fill="#dbe5fd" d="M30 320h34v90H30zM98 320h34v90H98zM166 320h36v90h-36z"/>
+          <path fill="#1f3b73" d="M22 314h188v11H22z"/>
+          <path fill="#1f3b73" d="M28 112h176v8H28z"/>
+          <path fill="#f47b45" d="M34 120h27l-5 34a15 15 0 0 1-32 0zM88 120h28v34a15 15 0 0 1-30 0zM143 120h28l5 34a15 15 0 0 1-30 0z"/>
+          <path fill="#dbe5fd" d="M61 120h27l-2 34a15 15 0 0 1-30 0zM116 120h27l3 34a15 15 0 0 1-30 0zM171 120h27l10 34a15 15 0 0 1-32 0z"/>
+        </g>
+        <g class="courier">
+          <path fill="#1f3b73" d="M640 306 L638 402h16l8-78 9 78h16l-3-96z"/>
+          <path fill="#17294f" d="M636 400h19v10h-28c0-6 4-9 9-10zM670 400h18v10h-28c0-6 5-9 10-10z"/>
+          <path fill="#f7993c" d="M637 312 C634 262 638 236 662 234 C687 236 690 262 687 312Z"/>
+          <path fill="#eeb08f" d="M655 214h14v20c0 8-14 8-14 0z"/>
+          <ellipse fill="#f6c0a0" cx="661" cy="201" rx="15" ry="18"/>
+          <path fill="#5b3428" d="M648 192h29c2 8 1 16-3 22-1-8-2-12-5-15z"/>
+          <path fill="#7f97f0" d="M645 194c0-26 33-26 33 0h-44c0-3 5-5 11-5z"/>
+          <path fill="#d99a52" d="M590 262h60v46h-60z"/><path fill="#f3d3a4" d="M614 262h12v18h-12z"/>
+          <path fill="none" stroke="#e5842a" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" d="M673 254 L672 298 L642 304"/>
+          <circle fill="#f6c0a0" cx="636" cy="305" r="7"/>
+        </g>
+        <g class="bars" id="badges"></g>
+        <path class="ground" d="M8 410h724v4H8z"/>
+      </svg>
+    </section>
 
-      <section class="loss" id="loss" hidden>
-        <span id="loss-label">Estimated loss so far</span><strong id="loss-total"></strong><span id="loss-rate"></span>
-      </section>
+    <section class="strip" id="services" aria-label="Your services">
+      <svg class="wave" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C260 0 470 20 700 66 C930 112 1230 112 1440 6 V111 H0Z"/></svg>
+      <ol id="steps"></ol>
+    </section>
 
-      <div class="slips" id="slips" hidden>
-        <section class="slip plan"><h2 id="plan-title"></h2><ol id="plan"></ol><p id="replacement"></p></section>
-        <section class="slip note" id="note" hidden>
+    <main>
+      <div class="answer" id="answer" hidden>
+        <section class="plan">
+          <h2 id="plan-title"></h2>
+          <ol id="plan"></ol>
+          <p id="replacement"></p>
+        </section>
+        <section class="note" id="note" hidden>
           <h2>Tell your customers</h2>
           <div class="tabs" id="tabs" role="group" aria-label="Language"></div>
-          <p id="message"></p>
-          <button type="button" class="plain" id="copy">Copy message</button>
+          <p class="bubble" id="message"></p>
+          <button type="button" class="pill" id="copy">Copy message</button>
         </section>
       </div>
 
-      <section class="proof" id="proof" hidden><h2>Proof</h2><ul id="results"></ul></section>
+      <section class="money" id="money">
+        <div>
+          <h2>How much are you losing?</h2>
+          <p class="sentence">
+            We normally sell <span class="rs"><i>₹</i><input id="normal" type="number" min="0" inputmode="numeric" placeholder="12000" aria-label="Normal sales per hour in rupees"></span> an hour.
+            Now it is <span class="rs"><i>₹</i><input id="current" type="number" min="0" inputmode="numeric" placeholder="1500" aria-label="Sales per hour right now in rupees"></span> an hour.
+            It dropped <input id="since" class="short" type="number" min="0" max="1440" inputmode="numeric" placeholder="20" aria-label="Minutes since sales dropped"> minutes ago.
+          </p>
+        </div>
+        <p class="loss" id="loss" hidden><span id="loss-label">Estimated loss so far</span><strong id="loss-total"></strong><span id="loss-rate"></span></p>
+      </section>
+
+      <section class="proof" id="proof" hidden>
+        <h2>Proof</h2>
+        <ul id="results"></ul>
+        <p id="left-out" hidden></p>
+      </section>
 
       <section class="trace" id="trace-box" hidden>
         <h2>How the agent checked</h2>
         <p id="totals"></p>
-        <p id="compare" hidden></p>
+        <p class="compare" id="compare" hidden></p>
         <details><summary>See every choice it made</summary><ol id="trace"></ol></details>
-        <button type="button" class="plain" id="forget">Forget the saved check</button>
+        <button type="button" class="pill" id="forget">Forget the saved check</button>
       </section>
-    </div>
-  </main>
+    </main>
+  </div>
   <script type="module" src="/app.js"></script>
 </body>
 </html>
