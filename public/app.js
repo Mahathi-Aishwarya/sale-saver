@@ -249,7 +249,7 @@ async function run(path) {
   } catch (error) {
     busy = false;
     drawSteps();
-    say("The check stopped.", `${error.message.replace(/\.$/, "")}. Please try again.`);
+    say("The check stopped.", error instanceof TypeError ? "We lost the connection. Check that the app is still running, then try again." : `${error.message.replace(/\.$/, "")}. Please try again.`);
   }
   buttons.forEach((b) => (b.disabled = false));
   drawTags();
