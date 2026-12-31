@@ -1,0 +1,57 @@
+{
+  "service": "Shopify",
+  "title": "Some Merchants are experiencing issues accessing Storefronts and Shopify Admins",
+  "impact": "critical",
+  "started": "2023-03-13T11:24:27.000-04:00",
+  "resolved": "2023-03-13T12:05:33.659-04:00",
+  "parts": [
+    "Admin",
+    "Checkout",
+    "Storefront",
+    "Support"
+  ],
+  "updates": [
+    {
+      "at": "2023-03-13T11:24:27.748-04:00",
+      "status": "investigating",
+      "text": "We are aware and investigating the issue. There are also issues with accessing our Help Center, please stay tuned here for updates."
+    },
+    {
+      "at": "2023-03-13T11:24:57.521-04:00",
+      "status": "investigating",
+      "text": "We are continuing to investigate this issue."
+    },
+    {
+      "at": "2023-03-13T11:35:57.009-04:00",
+      "status": "investigating",
+      "text": "Storefronts and Checkouts are beginning to recover as well as our access to Support. We are continuing to work on resolving the issue."
+    },
+    {
+      "at": "2023-03-13T11:36:44.720-04:00",
+      "status": "investigating",
+      "text": "We are continuing to investigate this issue."
+    },
+    {
+      "at": "2023-03-13T11:36:54.891-04:00",
+      "status": "identified",
+      "text": "Storefronts and Checkouts are beginning to recover as well as our access to Support. We are continuing to work on resolving the issue."
+    },
+    {
+      "at": "2023-03-13T11:42:27.515-04:00",
+      "status": "identified",
+      "text": "Checkouts, Storefronts, and our Help Center is fully recovered. We are continuing to work on the issues impacting Shopify Admins."
+    },
+    {
+      "at": "2023-03-13T11:56:06.093-04:00",
+      "status": "monitoring",
+      "text": "A fix has been implemented and the issues impacting Shopify Admins should now also be resolved. Checkouts, Storefronts and access to Support continues to be operational."
+    },
+    {
+      "at": "2023-03-13T12:05:33.659-04:00",
+      "status": "resolved",
+      "text": "This incident has been resolved."
+    }
+  ],
+  "source": "https://www.shopifystatus.com/incidents/ds8xn3g4w0lf",
+  "copied": "2026-12-31 from Shopify's public status record"
+}
