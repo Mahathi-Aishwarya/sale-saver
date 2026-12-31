@@ -1,0 +1,12 @@
+# secrets: never upload
+.env
+.env.*
+!.env.example
+
+node_modules/
+dist/
+.claude/settings.local.json
+*.pptx
+
+# saved checks on this computer
+data/
