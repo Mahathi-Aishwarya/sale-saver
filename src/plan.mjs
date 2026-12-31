@@ -8,7 +8,7 @@ const PLANS = {
   platform: [
     "Pause your ads now, so you do not pay for visitors who cannot buy.",
     "Take orders on WhatsApp and send each customer a payment link.",
-    "Post the message below so customers know the sale is still on.",
+    "Post the customer message so customers know the sale is still on.",
   ],
   payment: [
     "Offer cash on delivery now, if you can handle it.",
