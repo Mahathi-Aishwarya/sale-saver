@@ -202,7 +202,12 @@ const HANDLE = {
   service({ result }) {
     results[result.name] = result;
     $("proof").hidden = false;
-    drawResult(result);
+    const leftOut = replaying && result.verdict === "unchecked";
+    if (!leftOut) drawResult(result);
+    else {
+      $("left-out").textContent = "Your other services are not part of this replay.";
+      $("left-out").hidden = false;
+    }
     drawSteps(stepsSoFar());
     drawTags();
   },
