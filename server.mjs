@@ -53,12 +53,13 @@ async function check(req, res, replay) {
     const out = replay ? await agent.replay(REPLAY, list) : await agent.run(list);
     const next = { ...saved, recipes: out.recipes };
     if (!replay) {
-      // Only runs over the same services can be compared.
+      // Only runs that did the same work over the same services can be compared.
       const same = list.map((s) => s.name.toLowerCase()).sort().join("|");
-      const run = { ms: out.totals.ms, calls: out.totals.produckCalls, checked: out.totals.checked, total: out.totals.total };
+      const run = { ms: out.totals.ms, calls: out.totals.produckCalls, checked: out.totals.checked, searched: out.totals.searched, total: out.totals.total };
       const before = saved.compare?.same === same ? saved.compare : { same };
       next.compare = { ...before, [wasSaved ? "again" : "first"]: run };
-      if (next.compare.first && next.compare.again) emit({ type: "compare", first: next.compare.first, again: next.compare.again });
+      const { first, again } = next.compare;
+      if (first && again && first.checked === again.checked && first.searched === again.searched) emit({ type: "compare", first: next.compare.first, again: next.compare.again });
     }
     await save(next);
   } catch (error) {
