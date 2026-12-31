@@ -154,6 +154,7 @@ function drawResult(r) {
   const source = link(o.url, o.verified === false ? "Page found by search, check it is official" : "Official status page");
   if (source) details.append(el("p", {}, el("small", {}, source, o.at ? `, ${o.via ? `read ${time(o.at)} with ${o.via}` : time(o.at)}` : "")));
   for (const report of r.reports) details.append(el("p", {}, el("small", {}, "Report: ", link(report.url, report.title), `, ${new Date(report.date).toLocaleDateString("en-IN")}`)));
+  if (!replaying && !r.searched) details.append(el("p", {}, el("small", { textContent: "We could not search for problem reports this time." })));
   if (r.searched && !r.reports.length) details.append(el("p", {}, el("small", { textContent: "No matching problem reports from the last 24 hours." })));
   $("results").append(el("li", { id: anchor(r.name), className: r.verdict }, el("div", {}, el("b", { textContent: r.name }), el("span", { className: "state", textContent: labelOf(r.verdict) })), details));
 }
