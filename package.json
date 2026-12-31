@@ -1,0 +1,13 @@
+{
+  "name": "sale-saver",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Finds which step of a small shop's sale is broken, shows proof, and says what to do now.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test",
+    "check:produck": "node scripts/check-produck.mjs"
+  }
+}
