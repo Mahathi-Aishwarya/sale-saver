@@ -14,7 +14,7 @@ const ROUTES = {
 };
 
 // A stand-in for Produck, so tests need no key and no network.
-function fakeProduck({ page = () => "All Systems Operational", backup, news = [] }) {
+function fakeProduck({ page = () => "All Systems Operational", backup, news = [], slowFinder = 0 }) {
   const calls = [];
   const fetchImpl = async (url, { method, body }) => {
     if (method === "GET") return { ok: true, status: 200, json: async () => ({ schema: { references: {} } }) };
@@ -23,6 +23,7 @@ function fakeProduck({ page = () => "All Systems Operational", backup, news = []
     const reply = (json) => ({ ok: true, status: 200, json: async () => json });
     if (url.endsWith("/search")) {
       if (!data.provider) return reply({ providers: Object.keys(ROUTES).map((id) => ({ id, name: id })) });
+      if (data.provider === "finder" && slowFinder-- > 0) return { ok: false, status: 504 };
       return reply({ candidates: [ROUTES[data.provider]] });
     }
     if (data.route_id.startsWith("reader")) {
@@ -72,6 +73,10 @@ test("a saved check skips discovery", async () => {
   assert.ok(first.done.totals.discoveryCalls > 0);
   assert.equal(second.done.totals.discoveryCalls, 0);
   assert.ok(second.done.totals.produckCalls < first.done.totals.produckCalls);
+});
+test("a provider that fails once during discovery is asked again", async () => {
+  const { services } = await run(fakeProduck({ slowFinder: 1 }), ["Shopify"]);
+  assert.equal(services.Shopify.searched, true);
 });
 test("two fresh, separate reports make a problem possible, not confirmed", () => {
   const story = (host, title, hoursAgo) => ({ url: `https://${host}/a`, title, date: NOW - hoursAgo * 3600_000 });

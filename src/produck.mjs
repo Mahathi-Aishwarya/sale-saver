@@ -75,8 +75,10 @@ export function createProduck({ key, onTrace = () => {}, fetchImpl = fetch }) {
     const found = await Promise.all(
       providers.map(async (provider) => {
         stats.discoveryCalls++;
+        const ask = () => post("search", { query: job.routeQuery, provider: provider.id });
         try {
-          const { candidates = [] } = await post("search", { query: job.routeQuery, provider: provider.id });
+          // One slow answer must not hide a good provider, so ask a second time.
+          const { candidates = [] } = await ask().catch(ask);
           return { provider, candidates };
         } catch (error) {
           return { provider, candidates: [], error: error.message };
