@@ -28,3 +28,9 @@ If it cannot check something, it says so. It never guesses, and it never changes
 - Old copies of a page are refused, because they could hide a problem.
 - A money meter estimates the loss from the owner's own numbers.
 - A real past Shopify outage can be replayed, always marked as a replay.
+
+## Built on Produck
+
+The agent asks Produck which services can do each job, skips the ones it cannot use, and shows why. If the page reader fails, a backup takes over. It also remembers what worked: checking the same five services took 28 Produck calls the first time and 10 the next.
+
+Made for the Quackathon by Produck.
