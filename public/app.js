@@ -20,7 +20,17 @@ function el(tag, props = {}, ...children) {
 function link(url, text) {
   return /^https?:\/\//.test(url ?? "") ? el("a", { href: url, target: "_blank", rel: "noopener noreferrer", textContent: text }) : null;
 }
+// Results turn into view, so the eye goes to what just changed.
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+function turnIn(node, delay = 0) {
+  if (calm.matches) return;
+  node.animate(
+    [{ transform: "perspective(60rem) rotateX(-80deg)", opacity: 0 }, { transform: "perspective(60rem) rotateX(8deg)", opacity: 1, offset: 0.7 }, { transform: "none", opacity: 1 }],
+    { duration: 650, delay, easing: "cubic-bezier(.2, .8, .3, 1)", fill: "backwards" },
+  );
+}
 function say(headline, detail = "") {
+  if ($("say").textContent !== headline) turnIn($("say"));
   $("say").textContent = headline;
   $("sub").textContent = detail;
 }
@@ -46,6 +56,7 @@ const stepViews = Object.fromEntries(
 );
 function setStep(id, state) {
   const { item, verdict } = stepViews[id];
+  if (item.className !== state && state in MARK) turnIn(item);
   item.className = state;
   verdict.textContent = labelOf(state);
   scene.set(id, state, MARK[state] ?? "");
@@ -162,6 +173,7 @@ function drawPlan({ plan, replacement, culprit }) {
     show("en");
   }
   $("answer").hidden = false;
+  [...$("plan").children].forEach((step, n) => turnIn(step, 250 + n * 120));
 }
 function sayResult({ steps, culprit, plan, totals }) {
   if (culprit) {
